@@ -1,27 +1,36 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+import { clamp, useResponsive } from '@/hooks/useResponsive';
 import { colors, fonts, spacing } from '@/theme';
 
 type SectionTitleProps = {
-    number: string;
     title: string;
+    description?: string;
 };
 
-export function SectionTitle({
-    number,
-    title,
-}: SectionTitleProps) {
+export function SectionTitle({ title, description }: SectionTitleProps) {
+    const { width } = useResponsive();
+    const size = clamp(34, width * 0.05, 72);
+
     return (
         <View style={styles.container}>
-            <Text style={styles.number}>
-                {number}.
-            </Text>
-
-            <Text accessibilityRole="header" style={styles.title}>
+            <Text
+                accessibilityRole="header"
+                style={[
+                    styles.title,
+                    {
+                        fontSize: size,
+                        lineHeight: size * 1.02,
+                        letterSpacing: -size * 0.05,
+                    },
+                ]}
+            >
                 {title}
             </Text>
 
-            <View style={styles.line} />
+            {description && (
+                <Text style={styles.description}>{description}</Text>
+            )}
         </View>
     );
 }
@@ -29,29 +38,22 @@ export function SectionTitle({
 const styles = StyleSheet.create({
     container: {
         flexDirection: 'row',
-        alignItems: 'center',
-        gap: spacing.md,
-        marginBottom: spacing.lg,
+        flexWrap: 'wrap',
+        alignItems: 'flex-end',
+        justifyContent: 'space-between',
+        columnGap: spacing.xl,
+        rowGap: spacing.md,
+        marginBottom: spacing.xl,
     },
-
-    number: {
-        color: colors.accent,
-        fontFamily: fonts.code,
-        fontSize: 13,
-    },
-
     title: {
-        flexShrink: 1,
-        color: colors.primary,
-        fontFamily: fonts.heading,
-        fontSize: 32,
-        lineHeight: 40,
-        letterSpacing: -0.6,
+        color: colors.text,
+        fontFamily: fonts.display,
     },
-
-    line: {
-        flex: 1,
-        height: 1,
-        backgroundColor: 'rgba(68, 71, 73, 0.4)',
+    description: {
+        maxWidth: 420,
+        color: colors.textMuted,
+        fontFamily: fonts.body,
+        fontSize: 17,
+        lineHeight: 27,
     },
 });

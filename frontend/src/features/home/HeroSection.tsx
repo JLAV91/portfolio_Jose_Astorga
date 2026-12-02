@@ -1,248 +1,236 @@
-import {
-    StyleSheet,
-    Pressable,
-    Text,
-    useWindowDimensions,
-    View,
-} from 'react-native';
+import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
+import { StyleSheet, Text, View } from 'react-native';
+import Animated, { FadeInDown } from 'react-native-reanimated';
+
+import { Button } from '@/components/ui/Button';
 import { DownloadCV } from '@/components/ui/DownloadCV';
-import { SectionContainer } from '@/components/layout/SectionContainer';
-import { colors, fonts, spacing } from '@/theme';
+import { GradientText } from '@/components/ui/GradientText';
+import { clamp, useResponsive } from '@/hooks/useResponsive';
+import { colors, fonts, layout, radius } from '@/theme';
 import type { SectionId } from '@/types/navigation';
-import { ProfilePortrait } from './ProfilePortrait';
+
+import { RidgeCanvas } from './RidgeCanvas';
 
 type HeroSectionProps = {
     onNavigate: (sectionId: SectionId) => void;
 };
 
+const enter = (delay: number) => FadeInDown.duration(900).delay(delay);
+
 export function HeroSection({ onNavigate }: HeroSectionProps) {
-    const { width } = useWindowDimensions();
-    const isDesktop = width >= 1024;
+    const { width, height, gutter, isPhone } = useResponsive();
+    const nameSize = clamp(46, width * 0.105, 168);
+    const sunSize = clamp(180, width * 0.22, 320);
 
     return (
-        <SectionContainer>
-            <View
+        <View style={[styles.hero, { minHeight: clamp(640, height, 980) }]}>
+            <LinearGradient
+                colors={['#08091a', '#14164a', '#3a1d4f']}
+                locations={[0, 0.55, 1]}
+                style={StyleSheet.absoluteFill}
+            />
+
+            <LinearGradient
+                colors={['#ffd29a', colors.orange, colors.rose]}
+                locations={[0, 0.45, 0.85]}
                 style={[
-                    styles.layout,
-                    isDesktop && styles.desktopLayout,
+                    styles.sun,
+                    {
+                        width: sunSize,
+                        height: sunSize,
+                        borderRadius: sunSize / 2,
+                        right: isPhone ? -sunSize * 0.2 : width * 0.16,
+                        bottom: isPhone ? '46%' : '34%',
+                    },
                 ]}
-            >
-                <View
-                    style={[
-                        styles.portraitColumn,
-                        isDesktop && styles.desktopPortraitColumn,
-                    ]}
-                >
-                    <ProfilePortrait />
-                </View>
+            />
 
-                <View style={styles.content}>
-                    <View style={styles.availability}>
-                        <View style={styles.dot} />
+            <RidgeCanvas />
 
-                        <Text style={styles.availabilityText}>
-                            DISPONIBLE PARA NUEVOS PROYECTOS
-                        </Text>
+            <View style={[styles.content, { paddingHorizontal: gutter }]}>
+                <View style={[styles.grid, isPhone && styles.gridStacked]}>
+                    <View style={styles.copy}>
+                        <Animated.View entering={enter(0)} style={styles.kicker}>
+                            <View style={styles.onlineDot} />
+                            <Text style={styles.kickerText}>
+                                Disponible para nuevos proyectos
+                            </Text>
+                        </Animated.View>
+
+                        <Animated.View entering={enter(80)}>
+                            <Text
+                                accessibilityRole="header"
+                                style={[
+                                    styles.name,
+                                    {
+                                        fontSize: nameSize,
+                                        lineHeight: nameSize * 0.92,
+                                        letterSpacing: -nameSize * 0.055,
+                                    },
+                                ]}
+                            >
+                                José{'\n'}
+                                <GradientText>Astorga</GradientText>
+                            </Text>
+                        </Animated.View>
+
+                        <Animated.Text entering={enter(200)} style={styles.lede}>
+                            Desarrollador Full Stack en Santiago. Hoy construyo
+                            servicios con Java 21 y Spring Boot para Banco de Chile.
+                        </Animated.Text>
                     </View>
 
-                    <Text
-                        accessibilityRole="header"
-                        style={[
-                            styles.name,
-                            isDesktop && styles.desktopName,
-                        ]}
+                    <Animated.View
+                        entering={enter(300)}
+                        style={[styles.card, isPhone && styles.cardFull]}
                     >
-                        JOSÉ ASTORGA VARAS
-                    </Text>
+                        <View style={styles.person}>
+                            <Image
+                                source={require('../../../assets/images/profile.jpg')}
+                                accessibilityLabel="Fotografía de José Astorga Varas"
+                                contentFit="cover"
+                                style={styles.avatar}
+                            />
+                            <View style={styles.personText}>
+                                <Text style={styles.personName}>José Astorga Varas</Text>
+                                <Text style={styles.personRole}>
+                                    Backend Developer · ImageMaker
+                                </Text>
+                            </View>
+                        </View>
 
-                    <View style={styles.roleRow}>
-                        <Text style={styles.rolePrefix}>
-                            {'$ > role:'}
-                        </Text>
-
-                        <Text style={styles.role}>
-                            Software Developer | Full Stack
-                        </Text>
-                    </View>
-
-                    <Text style={styles.description}>
-                        Desarrollo soluciones de software integrando backend, web y aplicaciones móviles, con foco en la calidad del código y la experiencia del usuario.
-                    </Text>
-                    <View style={styles.actions}>
-                        <Pressable
-                            accessibilityRole="button"
-                            onPress={() => onNavigate('projects')}
-                            style={({ pressed }) => [
-                                styles.primaryButton,
-                                pressed && styles.pressedButton,
-                            ]}
-                        >
-                            <Text style={styles.primaryButtonText}>
-                                Ver proyectos ↓
-                            </Text>
-                        </Pressable>
-
-                        <Pressable
-                            accessibilityRole="button"
-                            onPress={() => onNavigate('contact')}
-                            style={({ pressed }) => [
-                                styles.secondaryButton,
-                                pressed && styles.pressedButton,
-                            ]}
-                        >
-                            <Text style={styles.secondaryButtonText}>
-                                Contactar ↗
-                            </Text>
-                        </Pressable>
-                        <DownloadCV />
-                    </View>
-
+                        <View style={styles.actions}>
+                            <View style={styles.action}>
+                                <Button
+                                    label="Proyectos"
+                                    variant="hot"
+                                    compact
+                                    onPress={() => onNavigate('projects')}
+                                />
+                            </View>
+                            <View style={styles.action}>
+                                <DownloadCV label="CV ↓" compact />
+                            </View>
+                        </View>
+                    </Animated.View>
                 </View>
             </View>
-        </SectionContainer>
+        </View>
     );
 }
 
 const styles = StyleSheet.create({
-    layout: {
-        gap: spacing.xl,
-        paddingVertical: spacing.lg,
+    hero: {
+        width: '100%',
+        justifyContent: 'flex-end',
+        overflow: 'hidden',
+        backgroundColor: colors.background,
     },
-
-    desktopLayout: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: spacing.xxl,
-        paddingVertical: spacing.xl,
+    sun: {
+        position: 'absolute',
+        opacity: 0.85,
+        boxShadow: '0 0 120px 40px rgba(255, 106, 90, 0.27)',
     },
-
-    portraitColumn: {
-        alignItems: 'center',
-    },
-
-    desktopPortraitColumn: {
-        flex: 0.8,
-    },
-
     content: {
-        flex: 1,
-        minWidth: 0,
-        gap: spacing.lg,
+        width: '100%',
+        paddingTop: 120,
+        paddingBottom: 56,
     },
-
-    availability: {
+    grid: {
+        width: '100%',
+        maxWidth: layout.maxWidth,
+        alignSelf: 'center',
+        flexDirection: 'row',
+        alignItems: 'flex-end',
+        justifyContent: 'space-between',
+        gap: 32,
+    },
+    gridStacked: {
+        flexDirection: 'column',
+        alignItems: 'stretch',
+    },
+    copy: {
+        flexShrink: 1,
+    },
+    kicker: {
         alignSelf: 'flex-start',
         flexDirection: 'row',
         alignItems: 'center',
-        gap: spacing.sm,
-        paddingHorizontal: spacing.sm,
-        paddingVertical: spacing.sm,
-        backgroundColor: 'rgba(0, 219, 233, 0.06)',
+        gap: 10,
+        paddingVertical: 8,
+        paddingLeft: 10,
+        paddingRight: 14,
+        marginBottom: 24,
+        borderRadius: radius.pill,
+        backgroundColor: 'rgba(255, 255, 255, 0.07)',
         borderWidth: 1,
-        borderColor: 'rgba(0, 219, 233, 0.3)',
+        borderColor: colors.border,
+    },
+    onlineDot: {
+        width: 8,
+        height: 8,
         borderRadius: 4,
+        backgroundColor: colors.online,
+        boxShadow: '0 0 0 4px rgba(62, 224, 143, 0.2)',
     },
-
-    dot: {
-        width: 6,
-        height: 6,
-        borderRadius: 3,
-        backgroundColor: colors.accent,
-    },
-
-    availabilityText: {
-        flexShrink: 1,
-        color: colors.accent,
-        fontFamily: fonts.code,
-        fontSize: 11,
-        lineHeight: 16,
-        letterSpacing: 0.8,
-    },
-
-    name: {
-        color: colors.primary,
-        fontFamily: fonts.headingBold,
-        fontSize: 38,
-        lineHeight: 44,
-        letterSpacing: -1,
-    },
-
-    desktopName: {
-        fontSize: 64,
-        lineHeight: 72,
-        letterSpacing: -1.9,
-    },
-
-    roleRow: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        gap: spacing.sm,
-    },
-
-    rolePrefix: {
-        color: colors.accent,
-        fontFamily: fonts.code,
-        fontSize: 13,
-    },
-
-    role: {
-        flexShrink: 1,
+    kickerText: {
         color: colors.text,
-        fontFamily: fonts.heading,
-        fontSize: 24,
-        lineHeight: 32,
-    },
-
-    description: {
-        color: colors.textMuted,
-        fontFamily: fonts.body,
-        fontSize: 16,
-        lineHeight: 28,
-    },
-    actions: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        gap: spacing.md,
-        marginTop: spacing.sm,
-    },
-
-    primaryButton: {
-        minHeight: 44,
-        alignItems: 'center',
-        justifyContent: 'center',
-        paddingHorizontal: spacing.lg,
-        paddingVertical: spacing.sm,
-        backgroundColor: colors.primary,
-        borderRadius: 4,
-    },
-
-    primaryButtonText: {
-        color: colors.onPrimary,
         fontFamily: fonts.bodySemiBold,
         fontSize: 14,
     },
-
-    secondaryButton: {
-        minHeight: 44,
-        alignItems: 'center',
-        justifyContent: 'center',
-        paddingHorizontal: spacing.lg,
-        paddingVertical: spacing.sm,
-        backgroundColor: colors.surface,
+    name: {
+        color: colors.text,
+        fontFamily: fonts.display,
+    },
+    lede: {
+        maxWidth: 520,
+        marginTop: 26,
+        color: colors.textSoft,
+        fontFamily: fonts.body,
+        fontSize: 19,
+        lineHeight: 29,
+    },
+    card: {
+        width: 330,
+        padding: 18,
+        borderRadius: radius.lg,
+        backgroundColor: 'rgba(15, 17, 48, 0.78)',
         borderWidth: 1,
         borderColor: colors.border,
-        borderRadius: 4,
     },
-
-    secondaryButtonText: {
-        color: colors.primary,
-        fontFamily: fonts.bodyMedium,
+    cardFull: {
+        width: '100%',
+    },
+    person: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 14,
+    },
+    avatar: {
+        width: 64,
+        height: 64,
+        borderRadius: 18,
+    },
+    personText: {
+        flex: 1,
+    },
+    personName: {
+        color: colors.text,
+        fontFamily: fonts.bodyBold,
+        fontSize: 16,
+    },
+    personRole: {
+        color: colors.textMuted,
+        fontFamily: fonts.body,
         fontSize: 14,
     },
-
-    pressedButton: {
-        opacity: 0.8,
+    actions: {
+        flexDirection: 'row',
+        gap: 8,
+        marginTop: 16,
     },
-
+    action: {
+        flex: 1,
+    },
 });

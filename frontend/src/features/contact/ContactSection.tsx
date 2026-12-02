@@ -1,151 +1,116 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { Link } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { SectionContainer } from '@/components/layout/SectionContainer';
-import { SectionTitle } from '@/components/ui/SectionTitle';
+import { Button } from '@/components/ui/Button';
+import { DownloadCV } from '@/components/ui/DownloadCV';
+import { GradientText } from '@/components/ui/GradientText';
+import { clamp, useResponsive } from '@/hooks/useResponsive';
 import { colors, fonts, spacing } from '@/theme';
 
 import { contact } from './data';
 
 export function ContactSection() {
+    const { width } = useResponsive();
+    const [mailHovered, setMailHovered] = useState(false);
+    const titleSize = clamp(44, width * 0.09, 150);
+    const mailSize = clamp(18, width * 0.026, 36);
+
     return (
-        <SectionContainer>
-            <SectionTitle number="05" title="Contacto" />
+        <View style={styles.wrapper}>
+            <LinearGradient
+                colors={['rgba(255, 61, 127, 0)', 'rgba(255, 61, 127, 0.14)', 'rgba(61, 90, 254, 0.16)']}
+                locations={[0, 0.7, 1]}
+                style={StyleSheet.absoluteFill}
+            />
 
-            <View style={styles.card}>
-                <Text style={styles.label}>
-                    CONECTEMOS
-                </Text>
-
+            <SectionContainer>
                 <Text
                     accessibilityRole="header"
-                    style={styles.title}
+                    style={[
+                        styles.title,
+                        {
+                            fontSize: titleSize,
+                            lineHeight: titleSize * 0.92,
+                            letterSpacing: -titleSize * 0.06,
+                        },
+                    ]}
                 >
-                    Hablemos de tu próximo proyecto
+                    Hablemos de{'\n'}
+                    <GradientText>tu próximo proyecto.</GradientText>
                 </Text>
 
-                <Text style={styles.description}>
-                    Si quieres conversar sobre desarrollo backend,
-                    web o móvil, colaborar en un proyecto o compartir
-                    una oportunidad profesional, puedes escribirme.
-                </Text>
-
-                <Link
-                    href={`mailto:${contact.email}`}
-                    style={styles.emailLink}
-                >
-                    Escribirme por correo ↗
+                <Link href={`mailto:${contact.email}`} asChild>
+                    <Pressable
+                        accessibilityRole="link"
+                        onHoverIn={() => setMailHovered(true)}
+                        onHoverOut={() => setMailHovered(false)}
+                        style={styles.mailLink}
+                    >
+                        <Text
+                            style={[
+                                styles.mail,
+                                { fontSize: mailSize, lineHeight: mailSize * 1.25 },
+                                mailHovered && styles.mailHovered,
+                            ]}
+                        >
+                            {contact.email}
+                        </Text>
+                    </Pressable>
                 </Link>
 
-                <Text selectable style={styles.email}>
-                    {contact.email}
-                </Text>
-
-                <View style={styles.divider} />
-
-                <Text style={styles.label}>
-                    CONEXIONES DIRECTAS
-                </Text>
-
-                <View style={styles.profiles}>
-                    <Link
+                <View style={styles.actions}>
+                    <Button
+                        label="LinkedIn ↗"
+                        variant="hot"
                         href={`https://www.linkedin.com/in/${contact.linkedinUsername}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={styles.profileLink}
-                    >
-                        LinkedIn ↗
-                    </Link>
-
+                        external
+                    />
                     {contact.githubUsername && (
-                        <Link
+                        <Button
+                            label="GitHub ↗"
                             href={`https://github.com/${contact.githubUsername}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            style={styles.profileLink}
-                        >
-                            GitHub ↗
-                        </Link>
+                            external
+                        />
                     )}
+                    <DownloadCV />
                 </View>
-            </View>
-        </SectionContainer>
+            </SectionContainer>
+        </View>
     );
 }
 
 const styles = StyleSheet.create({
-    card: {
-        padding: spacing.lg,
-        gap: spacing.md,
-        backgroundColor: colors.surface,
-        borderWidth: 1,
-        borderColor: 'rgba(68, 71, 73, 0.5)',
-        borderRadius: 8,
+    wrapper: {
+        position: 'relative',
+        overflow: 'hidden',
     },
-
-    label: {
-        color: colors.accent,
-        fontFamily: fonts.code,
-        fontSize: 11,
-        lineHeight: 16,
-        letterSpacing: 1,
-    },
-
     title: {
-        color: colors.primary,
-        fontFamily: fonts.heading,
-        fontSize: 28,
-        lineHeight: 36,
+        color: colors.text,
+        fontFamily: fonts.display,
     },
-
-    description: {
-        maxWidth: 680,
-        color: colors.textMuted,
-        fontFamily: fonts.body,
-        fontSize: 16,
-        lineHeight: 28,
-    },
-
-    emailLink: {
+    mailLink: {
         alignSelf: 'flex-start',
-        marginTop: spacing.sm,
-        paddingHorizontal: spacing.lg,
-        paddingVertical: spacing.md,
-        backgroundColor: colors.accent,
-        color: colors.background,
-        fontFamily: fonts.bodySemiBold,
-        fontSize: 15,
-        borderRadius: 6,
+        maxWidth: '100%',
+        marginTop: 32,
+        paddingBottom: 6,
+        borderBottomWidth: 3,
+        borderBottomColor: colors.rose,
     },
-
-    email: {
-        color: colors.textMuted,
-        fontFamily: fonts.code,
-        fontSize: 13,
-        lineHeight: 22,
+    mail: {
+        color: colors.text,
+        fontFamily: fonts.heading,
+        letterSpacing: -0.8,
     },
-
-    divider: {
-        height: 1,
-        marginVertical: spacing.sm,
-        backgroundColor: 'rgba(68, 71, 73, 0.4)',
+    mailHovered: {
+        color: colors.orange,
     },
-
-    profiles: {
+    actions: {
         flexDirection: 'row',
         flexWrap: 'wrap',
-        gap: spacing.md,
-    },
-
-    profileLink: {
-        paddingHorizontal: spacing.md,
-        paddingVertical: spacing.sm,
-        backgroundColor: colors.surfaceRaised,
-        borderWidth: 1,
-        borderColor: colors.border,
-        borderRadius: 6,
-        color: colors.primary,
-        fontFamily: fonts.bodyMedium,
-        fontSize: 14,
+        gap: 12,
+        marginTop: spacing.xl - 4,
     },
 });

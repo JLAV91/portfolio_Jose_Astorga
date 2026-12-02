@@ -1,136 +1,141 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { Link } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
-import { TechnologyTags } from '@/components/ui/TechnologyTags';
-import { colors, fonts, spacing } from '@/theme';
+import { useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { TechnologyTags } from '@/components/ui/TechnologyTags';
+import { clamp, useResponsive } from '@/hooks/useResponsive';
+import { colors, fonts, radius, spacing } from '@/theme';
+
+import { ProjectMockup } from './ProjectMockups';
 import type { Project } from './types';
 
 type ProjectCardProps = {
     project: Project;
+    index: number;
 };
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, index }: ProjectCardProps) {
+    const { width, isDesktop } = useResponsive();
+    const [hovered, setHovered] = useState(false);
+    const titleSize = clamp(30, width * 0.036, 52);
+
     return (
-        <View style={styles.card}>
-            <View style={styles.heading}>
-                <Text style={styles.label}>
-                    PROYECTO
-                </Text>
-
-                <Text style={styles.symbol}>
-                    {'</>'}
-                </Text>
-            </View>
-
-            <Text
-                accessibilityRole="header"
-                style={styles.title}
+        <Link
+            href={{ pathname: '/projects/[slug]', params: { slug: project.slug } }}
+            asChild
+        >
+            <Pressable
+                accessibilityRole="link"
+                accessibilityLabel={`Ver proyecto ${project.title}`}
+                onHoverIn={() => setHovered(true)}
+                onHoverOut={() => setHovered(false)}
+                onFocus={() => setHovered(true)}
+                onBlur={() => setHovered(false)}
+                style={StyleSheet.flatten([styles.card, hovered && styles.cardHovered])}
             >
-                {project.title}
-            </Text>
+                <LinearGradient
+                    colors={
+                        project.preview === 'mobile'
+                            ? [colors.surface, '#171c56']
+                            : [colors.surface, '#2b1a48']
+                    }
+                    start={{ x: 0, y: 1 }}
+                    end={{ x: 1, y: 0 }}
+                    style={StyleSheet.absoluteFill}
+                />
 
-            <Text style={styles.description}>
-                {project.shortDescription}
-            </Text>
+                <View style={[styles.layout, isDesktop && styles.layoutRow]}>
+                    <View style={styles.copy}>
+                        <Text style={styles.category}>
+                            {String(index + 1).padStart(2, '0')} · {project.category}
+                        </Text>
+                        <Text
+                            accessibilityRole="header"
+                            style={[
+                                styles.title,
+                                {
+                                    fontSize: titleSize,
+                                    lineHeight: titleSize * 1.02,
+                                    letterSpacing: -titleSize * 0.05,
+                                },
+                            ]}
+                        >
+                            {project.title}
+                        </Text>
+                        <Text style={styles.description}>{project.shortDescription}</Text>
 
-            {!!project.technologies?.length && (
-                <TechnologyTags technologies={project.technologies} />
-            )}
+                        {!!project.technologies?.length && (
+                            <TechnologyTags technologies={project.technologies} />
+                        )}
 
-            <View style={styles.footer}>
-                <Link
-                    href={{
-                        pathname: '/projects/[slug]',
-                        params: { slug: project.slug },
-                    }}
-                    style={styles.link}
-                >
-                    Ver proyecto →
-                </Link>
-            </View>
-        </View>
+                        <Text style={[styles.more, hovered && styles.moreHovered]}>
+                            Ver proyecto →
+                        </Text>
+                    </View>
+
+                    <View style={styles.stage}>
+                        <ProjectMockup preview={project.preview} active={hovered} />
+                    </View>
+                </View>
+            </Pressable>
+        </Link>
     );
 }
 
 const styles = StyleSheet.create({
     card: {
-        flex: 1,
-        padding: spacing.lg,
-        gap: spacing.md,
-        backgroundColor: colors.surface,
+        overflow: 'hidden',
+        borderRadius: radius.xxl,
         borderWidth: 1,
-        borderColor: 'rgba(68, 71, 73, 0.5)',
-        borderRadius: 8,
+        borderColor: colors.border,
+        backgroundColor: colors.surface,
     },
-
-    heading: {
+    cardHovered: {
+        borderColor: colors.borderStrong,
+    },
+    layout: {
+        gap: spacing.xl,
+        padding: 28,
+    },
+    layoutRow: {
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'space-between',
+        padding: 48,
+    },
+    copy: {
+        flex: 1,
         gap: spacing.md,
     },
-
-    label: {
-        color: colors.accent,
+    category: {
+        color: colors.textMuted,
         fontFamily: fonts.code,
-        fontSize: 11,
-        letterSpacing: 1,
+        fontSize: 13,
     },
-
-    symbol: {
-        color: colors.accent,
-        fontFamily: fonts.code,
-        fontSize: 20,
-    },
-
     title: {
-        color: colors.primary,
-        fontFamily: fonts.heading,
-        fontSize: 24,
-        lineHeight: 32,
+        color: colors.text,
+        fontFamily: fonts.display,
     },
-
     description: {
+        maxWidth: 460,
         color: colors.textMuted,
         fontFamily: fonts.body,
-        fontSize: 16,
-        lineHeight: 26,
+        fontSize: 17,
+        lineHeight: 27,
     },
-
-    technologies: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        gap: spacing.sm,
+    more: {
+        marginTop: spacing.sm,
+        color: colors.text,
+        fontFamily: fonts.bodyBold,
+        fontSize: 15,
     },
-
-    tag: {
-        paddingHorizontal: spacing.sm,
-        paddingVertical: spacing.xs,
-        backgroundColor: colors.surfaceRaised,
-        borderWidth: 1,
-        borderColor: 'rgba(68, 71, 73, 0.4)',
-        borderRadius: 4,
+    moreHovered: {
+        color: colors.orange,
     },
-
-    tagText: {
-        color: colors.textMuted,
-        fontFamily: fonts.code,
-        fontSize: 11,
-        lineHeight: 18,
-    },
-
-    footer: {
-        marginTop: 'auto',
-        paddingTop: spacing.md,
-        borderTopWidth: 1,
-        borderTopColor: 'rgba(68, 71, 73, 0.4)',
-    },
-
-    link: {
-        alignSelf: 'flex-start',
-        paddingVertical: spacing.sm,
-        color: colors.accent,
-        fontFamily: fonts.bodyMedium,
-        fontSize: 14,
+    stage: {
+        flex: 1,
+        minHeight: 380,
+        alignItems: 'center',
+        justifyContent: 'center',
     },
 });

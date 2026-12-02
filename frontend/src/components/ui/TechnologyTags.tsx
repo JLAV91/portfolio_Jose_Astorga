@@ -6,16 +6,12 @@ type TechnologyTagsProps = {
     technologies: string[];
 };
 
-export function TechnologyTags({
-    technologies,
-}: TechnologyTagsProps) {
+export function TechnologyTags({ technologies }: TechnologyTagsProps) {
     return (
         <View style={styles.container}>
             {technologies.map((technology) => (
                 <View key={technology} style={styles.tag}>
-                    <Text style={styles.text}>
-                        {technology}
-                    </Text>
+                    <Text style={styles.text}>{technology}</Text>
                 </View>
             ))}
         </View>
@@ -28,20 +24,18 @@ const styles = StyleSheet.create({
         flexWrap: 'wrap',
         gap: spacing.sm,
     },
-
     tag: {
-        paddingHorizontal: spacing.sm,
-        paddingVertical: spacing.xs,
-        backgroundColor: colors.surfaceRaised,
+        paddingHorizontal: 12,
+        paddingVertical: 8,
+        backgroundColor: 'rgba(255, 255, 255, 0.05)',
         borderWidth: 1,
-        borderColor: 'rgba(68, 71, 73, 0.4)',
-        borderRadius: 4,
+        borderColor: colors.border,
+        borderRadius: 10,
     },
-
     text: {
-        color: colors.textMuted,
+        color: colors.text,
         fontFamily: fonts.code,
-        fontSize: 12,
-        lineHeight: 18,
+        fontSize: 13,
+        lineHeight: 16,
     },
 });

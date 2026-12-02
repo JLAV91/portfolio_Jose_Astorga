@@ -1,123 +1,127 @@
-import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Link } from 'expo-router';
+import { StyleSheet, Text, View } from 'react-native';
+
 import { SectionContainer } from '@/components/layout/SectionContainer';
 import { SectionTitle } from '@/components/ui/SectionTitle';
-import { colors, fonts, spacing, typography } from '@/theme';
+import { useResponsive } from '@/hooks/useResponsive';
+import { colors, fonts, radius } from '@/theme';
+
 import { education } from './data';
 
-export function EducationSection() {
-    const { width } = useWindowDimensions();
+const GAP = 16;
 
-    const columnStyle = width >= 1024
-        ? styles.threeColumns
-        : width >= 640
-            ? styles.twoColumns
-            : styles.oneColumn;
+function toSentenceCase(value: string) {
+    return value.charAt(0) + value.slice(1).toLowerCase();
+}
+
+export function EducationSection() {
+    const { isDesktop, isPhone } = useResponsive();
+    const columns = isDesktop ? 3 : isPhone ? 1 : 2;
+
     return (
-        <SectionContainer>
+        <SectionContainer flushTop>
             <SectionTitle
-                number="03"
-                title="Estudios y certificaciones"
+                title="Estudios"
+                description="Formación académica en curso y certificaciones."
             />
 
-            <View style={styles.list}>
-                {education.map((item) => (
-                    <View key={item.id} style={[styles.card, columnStyle]}>
-                        <Text style={styles.category}>
-                            {item.category}
-                        </Text>
+            <View style={styles.grid}>
+                {education.map((item, index) => {
+                    const isMain = index === 0;
 
-                        <Text accessibilityRole="header" style={styles.title}>
-                            {item.title}
-                        </Text>
-
-                        <Text style={styles.institution}>
-                            {item.institution}
-                        </Text>
-
-                        {item.period && (
-                            <Text style={styles.period}>
-                                {item.period}
-                            </Text>
-                        )}
-                        {item.certificateUrl && (
-                            <Link
-                                href={item.certificateUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                style={styles.certificateLink}
-                            >
-                                Ver certificado ↗
-                            </Link>
-                        )}
-                    </View>
-                ))}
+                    return (
+                        <View
+                            key={item.id}
+                            style={[styles.cell, { width: `${100 / columns}%` }]}
+                        >
+                            <View style={[styles.card, isMain && styles.cardMain]}>
+                                {isMain && (
+                                    <LinearGradient
+                                        colors={[colors.orange, colors.rose, colors.cobalt]}
+                                        locations={[0, 0.55, 1]}
+                                        start={{ x: 0, y: 0 }}
+                                        end={{ x: 1, y: 1 }}
+                                        style={StyleSheet.absoluteFill}
+                                    />
+                                )}
+                                <Text style={[styles.category, isMain && styles.onGradient]}>
+                                    {toSentenceCase(item.category)}
+                                </Text>
+                                <Text accessibilityRole="header" style={styles.title}>
+                                    {item.title}
+                                </Text>
+                                <Text style={[styles.institution, isMain && styles.onGradient]}>
+                                    {item.institution}
+                                    {item.period ? ` · ${item.period}` : ''}
+                                </Text>
+                                {item.certificateUrl && (
+                                    <Link
+                                        href={item.certificateUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        style={styles.link}
+                                    >
+                                        Ver certificado ↗
+                                    </Link>
+                                )}
+                            </View>
+                        </View>
+                    );
+                })}
             </View>
         </SectionContainer>
     );
 }
 
 const styles = StyleSheet.create({
-    list: {
+    grid: {
         flexDirection: 'row',
         flexWrap: 'wrap',
-        justifyContent: 'space-between',
-        rowGap: spacing.lg,
+        margin: -GAP / 2,
     },
-
+    cell: {
+        padding: GAP / 2,
+    },
     card: {
-        padding: spacing.lg,
-        gap: spacing.sm,
+        flex: 1,
+        gap: 6,
+        overflow: 'hidden',
+        padding: 22,
+        borderRadius: radius.lg,
         backgroundColor: colors.surface,
         borderWidth: 1,
         borderColor: colors.border,
-        borderLeftWidth: 3,
-        borderLeftColor: colors.accent,
-        borderRadius: 8,
     },
-
+    cardMain: {
+        borderWidth: 0,
+    },
     category: {
-        color: colors.accent,
-        fontSize: typography.small,
-        fontFamily: fonts.code,
-        letterSpacing: 1,
+        color: colors.textMuted,
+        fontFamily: fonts.bodySemiBold,
+        fontSize: 13,
     },
-
+    onGradient: {
+        color: 'rgba(255, 255, 255, 0.88)',
+    },
     title: {
-        color: colors.primary,
-        fontSize: typography.subtitle,
+        color: colors.text,
         fontFamily: fonts.heading,
+        fontSize: 17,
+        lineHeight: 22,
+        letterSpacing: -0.5,
     },
-
     institution: {
         color: colors.textMuted,
-        fontSize: typography.body,
         fontFamily: fonts.body,
-        lineHeight: 24,
+        fontSize: 15,
     },
-
-    period: {
-        color: colors.textMuted,
-        fontSize: typography.small,
-        fontFamily: fonts.code,
-    },
-    certificateLink: {
+    link: {
         alignSelf: 'flex-start',
-        marginTop: spacing.sm,
-        paddingVertical: spacing.sm,
-        color: colors.accent,
-        fontFamily: fonts.bodyMedium,
+        marginTop: 'auto',
+        paddingTop: 8,
+        color: colors.orange,
+        fontFamily: fonts.bodyBold,
         fontSize: 14,
-    },
-    oneColumn: {
-        width: '100%',
-    },
-
-    twoColumns: {
-        width: '48%',
-    },
-
-    threeColumns: {
-        width: '31%',
     },
 });

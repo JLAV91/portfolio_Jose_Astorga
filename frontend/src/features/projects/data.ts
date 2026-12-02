@@ -5,6 +5,8 @@ export const projects: Project[] = [
         id: 1,
         slug: 'fintrack',
         title: 'FinTrack',
+        category: 'App móvil y web',
+        preview: 'mobile',
         shortDescription:
             'Aplicación para gestionar finanzas personales, deudas y presupuestos.',
         description:
@@ -24,6 +26,8 @@ export const projects: Project[] = [
         id: 2,
         slug: 'portfolio-jose-astorga',
         title: 'Portfolio José Astorga',
+        category: 'Sitio personal y API',
+        preview: 'web',
         shortDescription:
             'Portfolio profesional desarrollado con React Native, Expo y Spring Boot.',
         description:

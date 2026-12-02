@@ -1,24 +1,42 @@
-
-
 import type { PropsWithChildren } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { spacing } from '@/theme';
+import { useResponsive } from '@/hooks/useResponsive';
+import { layout } from '@/theme';
 
-export function SectionContainer({ children }: PropsWithChildren) {
+type SectionContainerProps = PropsWithChildren<{
+    style?: StyleProp<ViewStyle>;
+    flushTop?: boolean;
+}>;
+
+export function SectionContainer({ children, style, flushTop }: SectionContainerProps) {
+    const { gutter, width } = useResponsive();
+    const vertical = Math.min(140, Math.max(72, width * 0.09));
+
     return (
-        <View style={styles.container}>
-            {children}
+        <View
+            style={[
+                styles.outer,
+                {
+                    paddingHorizontal: gutter,
+                    paddingTop: flushTop ? 0 : vertical,
+                    paddingBottom: vertical,
+                },
+                style,
+            ]}
+        >
+            <View style={styles.inner}>{children}</View>
         </View>
     );
 }
 
 const styles = StyleSheet.create({
-    container: {
+    outer: {
         width: '100%',
-        maxWidth: 1200,
+    },
+    inner: {
+        width: '100%',
+        maxWidth: layout.maxWidth,
         alignSelf: 'center',
-        paddingHorizontal: spacing.lg,
-        paddingVertical: spacing.xl,
     },
 });

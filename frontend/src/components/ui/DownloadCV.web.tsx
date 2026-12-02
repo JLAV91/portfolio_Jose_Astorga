@@ -1,15 +1,31 @@
-import type { CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 
-import { colors, fonts, spacing } from '@/theme';
+import { colors, fonts, radius } from '@/theme';
 
-export function DownloadCV() {
+type DownloadCVProps = {
+    label?: string;
+    compact?: boolean;
+};
+
+export function DownloadCV({ label = 'Descargar CV ↓', compact }: DownloadCVProps) {
+    const [hovered, setHovered] = useState(false);
+
     return (
         <a
             href="/Jose-Astorga-CV.pdf"
             download="Jose-Astorga-CV.pdf"
-            style={buttonStyle}
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+            style={{
+                ...buttonStyle,
+                padding: compact ? '0 16px' : '0 22px',
+                backgroundColor: hovered
+                    ? 'rgba(255, 255, 255, 0.1)'
+                    : 'rgba(255, 255, 255, 0.05)',
+                transform: hovered ? 'translateY(-2px)' : 'none',
+            }}
         >
-            Descargar CV ↓
+            {label}
         </a>
     );
 }
@@ -19,13 +35,13 @@ const buttonStyle: CSSProperties = {
     alignItems: 'center',
     justifyContent: 'center',
     boxSizing: 'border-box',
-    minHeight: 44,
-    padding: `${spacing.sm}px ${spacing.lg}px`,
-    backgroundColor: colors.surface,
+    minHeight: 46,
     border: `1px solid ${colors.border}`,
-    borderRadius: 4,
-    color: colors.primary,
-    fontFamily: fonts.bodyMedium,
-    fontSize: 14,
+    borderRadius: radius.md,
+    color: colors.text,
+    fontFamily: fonts.bodyBold,
+    fontSize: 15,
     textDecoration: 'none',
+    whiteSpace: 'nowrap',
+    transition: 'transform 200ms, background-color 200ms',
 };
