@@ -49,6 +49,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                     <View style={styles.copy}>
                         <Text style={styles.category}>
                             {String(index + 1).padStart(2, '0')} · {project.category}
+                            {project.demoUrl ? ` · ${project.demoUrl.replace('https://', '')}` : ''}
                         </Text>
                         <Text
                             accessibilityRole="header"

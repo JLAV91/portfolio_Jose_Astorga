@@ -27,6 +27,7 @@ export const projects: Project[] = [
             'Docker',
             'Cloud Run',
         ],
+        demoUrl: 'https://lucapp.cl',
     },
     {
         id: 2,

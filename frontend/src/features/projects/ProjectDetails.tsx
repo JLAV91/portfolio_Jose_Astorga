@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Footer } from '@/components/layout/Footer';
 import { SectionContainer } from '@/components/layout/SectionContainer';
+import { Button } from '@/components/ui/Button';
 import { PageMetadata } from '@/components/ui/PageMetadata';
 import { TechnologyTags } from '@/components/ui/TechnologyTags';
 import { clamp, useResponsive } from '@/hooks/useResponsive';
@@ -49,6 +50,17 @@ export function ProjectDetails({ project }: ProjectDetailsProps) {
                             {project.title}
                         </Text>
                         <Text style={styles.summary}>{project.shortDescription}</Text>
+
+                        {project.demoUrl && (
+                            <View style={styles.actions}>
+                                <Button
+                                    label={`Visitar ${project.demoUrl.replace('https://', '')} ↗`}
+                                    variant="hot"
+                                    href={project.demoUrl}
+                                    external
+                                />
+                            </View>
+                        )}
 
                         <View style={[styles.body, isDesktop && styles.bodyRow]}>
                             <View style={styles.column}>
@@ -123,6 +135,9 @@ const styles = StyleSheet.create({
         fontFamily: fonts.body,
         fontSize: 20,
         lineHeight: 31,
+    },
+    actions: {
+        flexDirection: 'row',
     },
     body: {
         gap: spacing.md,

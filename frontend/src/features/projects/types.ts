@@ -9,4 +9,5 @@ export type Project = {
     shortDescription: string;
     description: string;
     technologies?: string[];
+    demoUrl?: `https://${string}`;
 };
