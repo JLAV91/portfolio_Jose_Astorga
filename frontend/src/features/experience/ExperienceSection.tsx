@@ -20,7 +20,7 @@ export function ExperienceSection() {
         <SectionContainer flushTop>
             <SectionTitle
                 title="Trayectoria"
-                description="Del frontend con Vue y NestJS al backend bancario con Java 21."
+                description="De full stack con Vue y NestJS a backend y mobile para Banco de Chile."
             />
 
             <View style={[styles.timeline, { paddingLeft: rail }]}>

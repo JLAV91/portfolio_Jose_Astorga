@@ -3,23 +3,29 @@ import type { Project } from './types';
 export const projects: Project[] = [
     {
         id: 1,
-        slug: 'fintrack',
-        title: 'FinTrack',
-        category: 'App móvil y web',
+        slug: 'lucapp',
+        title: 'Lucapp',
+        category: 'App web y Android',
         preview: 'mobile',
         shortDescription:
-            'Aplicación para gestionar finanzas personales, deudas y presupuestos.',
+            'Tu presupuesto mensual y tus compras en cuotas, en la web y en Android.',
         description:
-            'FinTrack es un proyecto orientado a la gestión de finanzas personales. ' +
-            'Su objetivo es facilitar la organización de deudas, gastos y presupuestos ' +
-            'desde una experiencia accesible en distintas plataformas.',
+            'Lucapp organiza el presupuesto mensual y las compras en cuotas. ' +
+            'Anotas tu sueldo, tus cuentas fijas y tus compras en cuotas una sola vez, ' +
+            'y la app las reparte en cada mes y te dice cuánto te queda. ' +
+            'La web está hecha con React y la app Android con React Native y Expo, ' +
+            'sobre una API en NestJS con Prisma y PostgreSQL. Incluye inicio de sesión ' +
+            'con Google o email y se despliega con Docker en Google Cloud Run.',
         technologies: [
             'React Native',
             'Expo',
+            'React',
             'TypeScript',
-            'Java',
-            'Spring Boot',
+            'NestJS',
+            'Prisma',
             'PostgreSQL',
+            'Docker',
+            'Cloud Run',
         ],
     },
     {

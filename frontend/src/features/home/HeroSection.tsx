@@ -76,8 +76,9 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                         </Animated.View>
 
                         <Animated.Text entering={enter(200)} style={styles.lede}>
-                            Desarrollador Full Stack en Santiago. Hoy construyo
-                            servicios con Java 21 y Spring Boot para Banco de Chile.
+                            Desarrollador Full Stack y Mobile en Santiago. Hoy construyo
+                            backend con Java y Spring Boot y la app React Native de
+                            Banco de Chile.
                         </Animated.Text>
                     </View>
 
@@ -95,7 +96,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                             <View style={styles.personText}>
                                 <Text style={styles.personName}>José Astorga Varas</Text>
                                 <Text style={styles.personRole}>
-                                    Backend Developer · ImageMaker
+                                    Software Developer · ImageMaker
                                 </Text>
                             </View>
                         </View>

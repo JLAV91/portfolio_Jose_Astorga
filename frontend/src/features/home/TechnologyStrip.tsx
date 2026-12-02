@@ -8,7 +8,7 @@ import { colors, fonts } from '@/theme';
 const technologies = [
     { name: 'Java 21', current: true },
     { name: 'Spring Boot', current: true },
-    { name: 'React Native' },
+    { name: 'React Native', current: true },
     { name: 'TypeScript' },
     { name: 'PostgreSQL' },
     { name: 'JUnit', current: true },

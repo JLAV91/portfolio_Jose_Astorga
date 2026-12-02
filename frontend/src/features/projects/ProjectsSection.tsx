@@ -1,8 +1,8 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { SectionContainer } from '@/components/layout/SectionContainer';
 import { SectionTitle } from '@/components/ui/SectionTitle';
-import { colors, fonts, spacing } from '@/theme';
+import { spacing } from '@/theme';
 
 import { projects } from './data';
 import { ProjectCard } from './ProjectCard';
@@ -20,10 +20,6 @@ export function ProjectsSection() {
                     <ProjectCard key={project.id} project={project} index={index} />
                 ))}
             </View>
-
-            <Text style={styles.note}>
-                Las pantallas de FinTrack son ilustrativas, con montos de ejemplo.
-            </Text>
         </SectionContainer>
     );
 }
@@ -31,11 +27,5 @@ export function ProjectsSection() {
 const styles = StyleSheet.create({
     list: {
         gap: spacing.lg,
-    },
-    note: {
-        marginTop: spacing.md,
-        color: colors.textMuted,
-        fontFamily: fonts.body,
-        fontSize: 14,
     },
 });

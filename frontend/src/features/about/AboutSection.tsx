@@ -79,11 +79,11 @@ function BioTile() {
                 financiero.
             </Text>
             <Text style={styles.paragraph}>
-                Trabajo como Backend Developer en ImageMaker para Banco de Chile,
-                desarrollando servicios con Java 21 y Spring Boot. Participo en la
-                modernización de aplicaciones, el desarrollo de APIs REST y la mejora
-                de calidad mediante Clean Code, principios SOLID y pruebas unitarias
-                con JUnit.
+                Trabajo como Software Developer en ImageMaker para Banco de Chile,
+                en backend y mobile. Modernizo servicios con Java y Spring Boot,
+                desarrollo APIs REST y mantengo la app React Native para Android e
+                iOS, cuidando la calidad con Clean Code, principios SOLID, pruebas
+                con JUnit y CI/CD.
             </Text>
             <Text style={styles.paragraph}>
                 Antes trabajé en Consorcio construyendo interfaces con Vue.js y

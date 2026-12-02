@@ -1,6 +1,6 @@
+import { Image } from 'expo-image';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 
-import { DuskGradient } from '@/components/ui/DuskGradient';
 import { colors, fonts } from '@/theme';
 
 import type { ProjectPreview } from './types';
@@ -18,50 +18,23 @@ const transition = Platform.select({
     default: {},
 });
 
-const budgets = [
-    { label: 'Arriendo', value: '78%', width: '78%', color: colors.orange },
-    { label: 'Supermercado', value: '54%', width: '54%', color: colors.rose },
-    { label: 'Transporte', value: '31%', width: '31%', color: colors.violet },
-    { label: 'Deuda tarjeta', value: '2 de 6 cuotas', width: '33%', color: colors.cobalt },
-] as const;
-
-// Pantalla ilustrativa de FinTrack, con montos de ejemplo.
+// Captura real del tablero de Lucapp dentro de un marco de teléfono.
 export function PhoneMockup({ active }: MockupProps) {
     return (
         <View
-            accessibilityLabel="Vista ilustrativa de FinTrack"
             style={[
                 styles.phone,
                 transition,
                 { transform: active ? [{ translateY: -6 }] : [{ rotate: '-4deg' }] },
             ]}
         >
-            <View style={styles.statusBar}>
-                <Text style={styles.statusText}>9:41</Text>
-                <Text style={styles.statusText}>FinTrack</Text>
-            </View>
-
-            <DuskGradient style={styles.balance}>
-                <Text style={styles.balanceLabel}>Disponible este mes</Text>
-                <Text style={styles.balanceValue}>$ 482.300</Text>
-            </DuskGradient>
-
-            {budgets.map((budget) => (
-                <View key={budget.label} style={styles.budget}>
-                    <View style={styles.budgetRow}>
-                        <Text style={styles.budgetText}>{budget.label}</Text>
-                        <Text style={styles.budgetText}>{budget.value}</Text>
-                    </View>
-                    <View style={styles.track}>
-                        <View
-                            style={[
-                                styles.fill,
-                                { width: budget.width, backgroundColor: budget.color },
-                            ]}
-                        />
-                    </View>
-                </View>
-            ))}
+            <Image
+                source={require('../../../assets/images/lucapp-tablero.jpg')}
+                accessibilityLabel="Tablero mensual de Lucapp en el teléfono"
+                contentFit="cover"
+                contentPosition="top"
+                style={styles.screen}
+            />
         </View>
     );
 }
@@ -114,67 +87,16 @@ const styles = StyleSheet.create({
     phone: {
         width: 220,
         height: 440,
-        gap: 10,
-        paddingVertical: 14,
-        paddingHorizontal: 12,
+        overflow: 'hidden',
         borderRadius: 38,
         borderWidth: 7,
         borderColor: '#23264f',
-        backgroundColor: '#05061a',
+        backgroundColor: '#000000',
         boxShadow: '0 40px 80px -30px rgba(0, 0, 0, 0.9)',
     },
-    statusBar: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        paddingHorizontal: 6,
-    },
-    statusText: {
-        color: colors.text,
-        fontFamily: fonts.bodyBold,
-        fontSize: 11,
-    },
-    balance: {
-        padding: 14,
-        borderRadius: 18,
-    },
-    balanceLabel: {
-        color: '#ffffff',
-        opacity: 0.85,
-        fontFamily: fonts.bodyMedium,
-        fontSize: 11,
-    },
-    balanceValue: {
-        marginTop: 2,
-        color: '#ffffff',
-        fontFamily: fonts.display,
-        fontSize: 22,
-        letterSpacing: -0.8,
-    },
-    budget: {
-        paddingVertical: 10,
-        paddingHorizontal: 12,
-        borderRadius: 14,
-        backgroundColor: colors.surface,
-    },
-    budgetRow: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        marginBottom: 6,
-    },
-    budgetText: {
-        color: colors.text,
-        fontFamily: fonts.bodyMedium,
-        fontSize: 12,
-    },
-    track: {
-        height: 6,
-        borderRadius: 6,
-        overflow: 'hidden',
-        backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    },
-    fill: {
+    screen: {
+        width: '100%',
         height: '100%',
-        borderRadius: 6,
     },
     browser: {
         width: '100%',
