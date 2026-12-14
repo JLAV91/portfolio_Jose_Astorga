@@ -1,9 +1,9 @@
 import { Image } from 'expo-image';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View, type ImageSourcePropType } from 'react-native';
 
 import { colors, fonts } from '@/theme';
 
-import type { ProjectPreview } from './types';
+import type { Project } from './types';
 
 type MockupProps = {
     active?: boolean;
@@ -18,8 +18,13 @@ const transition = Platform.select({
     default: {},
 });
 
-// Captura real del tablero de Lucapp dentro de un marco de teléfono.
-export function PhoneMockup({ active }: MockupProps) {
+type PhoneMockupProps = MockupProps & {
+    image: ImageSourcePropType;
+    label: string;
+};
+
+// Captura real de la app dentro de un marco de teléfono.
+export function PhoneMockup({ active, image, label }: PhoneMockupProps) {
     return (
         <View
             style={[
@@ -29,8 +34,8 @@ export function PhoneMockup({ active }: MockupProps) {
             ]}
         >
             <Image
-                source={require('../../../assets/images/lucapp-tablero.jpg')}
-                accessibilityLabel="Tablero mensual de Lucapp en el teléfono"
+                source={image}
+                accessibilityLabel={label}
                 contentFit="cover"
                 contentPosition="top"
                 style={styles.screen}
@@ -77,9 +82,15 @@ export function BrowserMockup({ active }: MockupProps) {
     );
 }
 
-export function ProjectMockup({ preview, active }: MockupProps & { preview: ProjectPreview }) {
-    return preview === 'mobile'
-        ? <PhoneMockup active={active} />
+export function ProjectMockup({ project, active }: MockupProps & { project: Project }) {
+    return project.preview === 'mobile' && project.cover
+        ? (
+            <PhoneMockup
+                active={active}
+                image={project.cover}
+                label={project.coverLabel ?? `Captura de ${project.title}`}
+            />
+        )
         : <BrowserMockup active={active} />;
 }
 

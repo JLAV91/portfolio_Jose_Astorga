@@ -9,6 +9,7 @@ import { TechnologyTags } from '@/components/ui/TechnologyTags';
 import { clamp, useResponsive } from '@/hooks/useResponsive';
 import { colors, fonts, radius, spacing } from '@/theme';
 
+import { ProjectGallery } from './ProjectGallery';
 import { ProjectMockup } from './ProjectMockups';
 import type { Project } from './types';
 
@@ -71,6 +72,22 @@ export function ProjectDetails({ project }: ProjectDetailsProps) {
                                     <Text style={styles.description}>{project.description}</Text>
                                 </View>
 
+                                {!!project.highlights?.length && (
+                                    <View style={styles.card}>
+                                        <Text accessibilityRole="header" style={styles.subtitle}>
+                                            Lo principal
+                                        </Text>
+                                        <View style={styles.highlights}>
+                                            {project.highlights.map((item) => (
+                                                <View key={item} style={styles.highlight}>
+                                                    <Text style={styles.bullet}>●</Text>
+                                                    <Text style={styles.highlightText}>{item}</Text>
+                                                </View>
+                                            ))}
+                                        </View>
+                                    </View>
+                                )}
+
                                 {!!project.technologies?.length && (
                                     <View style={styles.card}>
                                         <Text accessibilityRole="header" style={styles.subtitle}>
@@ -82,9 +99,16 @@ export function ProjectDetails({ project }: ProjectDetailsProps) {
                             </View>
 
                             <View style={[styles.card, styles.stage]}>
-                                <ProjectMockup preview={project.preview} active />
+                                <ProjectMockup project={project} active />
                             </View>
                         </View>
+
+                        {!!project.screenshots?.length && (
+                            <ProjectGallery
+                                screenshots={project.screenshots}
+                                note={project.screenshotsNote}
+                            />
+                        )}
                     </View>
                 ) : (
                     <View style={styles.content}>
@@ -169,6 +193,25 @@ const styles = StyleSheet.create({
         fontFamily: fonts.heading,
         fontSize: 20,
         letterSpacing: -0.5,
+    },
+    highlights: {
+        gap: spacing.sm,
+    },
+    highlight: {
+        flexDirection: 'row',
+        gap: spacing.sm,
+    },
+    bullet: {
+        color: colors.rose,
+        fontSize: 10,
+        lineHeight: 26,
+    },
+    highlightText: {
+        flex: 1,
+        color: colors.textMuted,
+        fontFamily: fonts.body,
+        fontSize: 16,
+        lineHeight: 26,
     },
     description: {
         color: colors.textMuted,

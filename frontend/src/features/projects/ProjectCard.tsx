@@ -76,7 +76,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                     </View>
 
                     <View style={styles.stage}>
-                        <ProjectMockup preview={project.preview} active={hovered} />
+                        <ProjectMockup project={project} active={hovered} />
                     </View>
                 </View>
             </Pressable>
